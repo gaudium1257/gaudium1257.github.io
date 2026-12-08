@@ -61,7 +61,7 @@
 - **배포 구조:** `main`에 병합되면 `.github/workflows/deploy.yml`이 엄격 검증 → 빌드 → GitHub Pages(https://gaudium1257.github.io/)로 배포해. Pages 소스는 GitHub Actions로 이미 설정돼 있어.
 - **PR #1:** https://github.com/gaudium1257/gaudium1257.github.io/pull/1 (`dev/first-develop` → `main`). CI는 통과했고 병합 대기 중이야. `main`에는 아직 초기 커밋만 있어.
 - **채워진 내용**
-  - `content/profile.json`: 이름 김태호 / Taeho Kim, 한 줄 소개와 자기소개, 이메일 twehokim@gmail.com, GitHub gaudium1257, Instagram tweho_k, Discord gaudium1257
+  - `content/profile.json`: 이름 김태호 / Taeho Kim, 한 줄 소개와 자기소개, 이메일 twehokim@gmail.com, GitHub gaudium1257, Instagram gaudium.dev, 크몽 @가디, Discord gaudium1257
   - 증명사진: `public/images/profile/taeho-kim.jpg`
   - `content/education.json`
     - 학력: 고려대학교, 2026.03부터 재학 중(전공은 아직 모름)

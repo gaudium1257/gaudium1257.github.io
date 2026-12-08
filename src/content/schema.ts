@@ -88,6 +88,8 @@ export const Profile = z.object({
     github: z.url().optional(),
     email: z.email().optional(),
     instagram: z.url().optional(),
+    /** Kmong (freelance marketplace) profile URL, e.g. "https://kmong.com/@name". */
+    kmong: z.url().optional(),
     /** Discord username (e.g. "name") or an invite / profile URL. */
     discord: z.string().trim().min(1).optional(),
   }),
