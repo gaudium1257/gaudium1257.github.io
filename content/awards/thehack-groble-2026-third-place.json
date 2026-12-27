@@ -1,0 +1,23 @@
+{
+  "id": "thehack-groble-2026-third-place",
+  "title": {
+    "ko": "THE해커톤 : CAMPUS × Groble 연합 해커톤",
+    "en": "THEHACK : CAMPUS × Groble Joint Hackathon"
+  },
+  "prize": {
+    "ko": "3위",
+    "en": "3rd Place"
+  },
+  "organizer": {
+    "ko": "THE해커톤 : CAMPUS × Groble",
+    "en": "THEHACK : CAMPUS × Groble"
+  },
+  "date": "2026-12",
+  "description": {
+    "ko": "프렌빌 3인 팀으로 받은 상입니다. 대회 기간의 실제 매출액으로 순위를 정했습니다.",
+    "en": "Received as the three-person FRIENDVILL team. Teams were ranked by actual sales during the event."
+  },
+  "logo": "/images/awards/thehack-groble-2026-third-place.png",
+  "links": [],
+  "related": ["friendvill"]
+}

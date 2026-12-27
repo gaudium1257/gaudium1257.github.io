@@ -148,6 +148,10 @@
         },
         {
           "name": "Wandbox API"
+        },
+        {
+          "name": "Firebase Authentication",
+          "home": false
         }
       ]
     },
@@ -179,6 +183,9 @@
         {
           "name": "MediaPipe",
           "home": false
+        },
+        {
+          "name": "Claude API"
         }
       ]
     },
@@ -200,6 +207,9 @@
         },
         {
           "name": "PostgreSQL"
+        },
+        {
+          "name": "Cloud Firestore"
         }
       ]
     },
@@ -235,6 +245,9 @@
         },
         {
           "name": "GitHub Actions"
+        },
+        {
+          "name": "Netlify"
         }
       ]
     },
@@ -266,6 +279,10 @@
         },
         {
           "name": "Puppeteer"
+        },
+        {
+          "name": "Three.js",
+          "home": false
         }
       ]
     },
@@ -288,6 +305,9 @@
         },
         {
           "name": "Chrome Native Messaging"
+        },
+        {
+          "name": "Groble"
         }
       ]
     }
