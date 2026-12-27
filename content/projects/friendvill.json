@@ -1,0 +1,353 @@
+{
+  "id": "friendvill",
+  "title": {
+    "ko": "프렌빌",
+    "en": "FRIENDVILL"
+  },
+  "tagline": {
+    "ko": "친구들의 답으로 만든 캐릭터가 내 마을에 입주하는 모바일 웹 서비스",
+    "en": "A mobile web app where friends' answers become characters in your village"
+  },
+  "summary": {
+    "ko": "친구들이 나에 대한 20문항에 답하면, 그 답으로 만든 캐릭터가 내 마을에 입주하는 모바일 웹 서비스입니다. 주민이 3명 모이면 마을 주인이 2,900원을 결제해 친구들의 답을 분석한 리포트를 열 수 있습니다. 내가 모르는 나를 재미있는 과정으로 알아가자는 생각에서 출발해 THE해커톤 : CAMPUS × Groble 연합 해커톤에서 만들었습니다.",
+    "en": "A mobile web app where friends answer 20 questions about you, and each set of answers becomes a character that moves into your village. Once three residents have joined, the village owner can pay KRW 2,900 to open a report analyzing the answers. It started from the idea of discovering unknown sides of yourself in a fun way, and was built at the THEHACK : CAMPUS × Groble joint hackathon."
+  },
+  "category": "hackathon",
+  "status": "completed",
+  "period": {
+    "start": "2026-11-28",
+    "end": "2026-12-05"
+  },
+  "team": {
+    "size": 3,
+    "role": {
+      "ko": "풀스택 개발",
+      "en": "Full-stack developer"
+    }
+  },
+  "contributions": [
+    {
+      "ko": "질문에 답하면 캐릭터가 마을에 초대되는 서비스 방식 제안",
+      "en": "Proposed the service format in which answering questions invites a character to the village"
+    },
+    {
+      "ko": "Next.js 프로젝트 뼈대와 서버 API, Firestore 데이터 계층 구현",
+      "en": "Built the Next.js project foundation, server API, and Firestore data layer"
+    },
+    {
+      "ko": "그로블 결제 주문과 웹훅 서명 검증, 결제 시 리포트 자동 잠금 해제와 전체 환불 시 다시 잠금 구현",
+      "en": "Implemented Groble payment orders, webhook signature verification, automatic report unlocking on payment and re-locking on full refunds"
+    },
+    {
+      "ko": "설문 집계 로직과 Claude API 기반 분석 리포트, 글 검열, 캐릭터 문구 생성 구현",
+      "en": "Implemented survey aggregation and Claude API-based reports, text moderation, and character copy generation"
+    },
+    {
+      "ko": "구글 로그인과 계정당 마을 하나 제한 구현",
+      "en": "Implemented Google sign-in and a limit of one village per account"
+    },
+    {
+      "ko": "첫 화면과 전체 색상 개편, 제안받은 아이디어로 겨울 디자인 구현",
+      "en": "Redesigned the landing page and overall color scheme, and implemented a winter theme based on a suggested idea"
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "ko": "설문으로 만드는 캐릭터",
+        "en": "Characters made from a survey"
+      },
+      "description": {
+        "ko": "친구가 로그인 없이 20문항에 답하면 답에 맞는 파츠가 조합된 캐릭터가 만들어집니다.",
+        "en": "Friends answer 20 questions without signing in, and their answers determine the parts that form a character."
+      }
+    },
+    {
+      "title": {
+        "ko": "주민이 모이는 마을",
+        "en": "A village of residents"
+      },
+      "description": {
+        "ko": "입주한 캐릭터가 마을 지도에 나타나고, 누르면 소개와 친구가 남긴 명장면을 볼 수 있습니다.",
+        "en": "Characters appear on the village map, and tapping one shows its introduction and the highlight moment a friend wrote."
+      }
+    },
+    {
+      "title": {
+        "ko": "분석 리포트",
+        "en": "Analysis report"
+      },
+      "description": {
+        "ko": "코드가 친구들의 답을 집계하고, Claude가 그 집계를 근거로 분석 글을 씁니다.",
+        "en": "Code aggregates the friends' answers, and Claude writes an analysis based on those aggregates."
+      }
+    },
+    {
+      "title": {
+        "ko": "결제와 자동 잠금 해제",
+        "en": "Payment and automatic unlocking"
+      },
+      "description": {
+        "ko": "그로블 결제가 끝나면 서명된 웹훅을 확인해 리포트를 열고, 전체 환불되면 다시 잠급니다.",
+        "en": "A verified Groble webhook unlocks the report after payment, and a full refund locks it again."
+      }
+    },
+    {
+      "title": {
+        "ko": "리포트 다시 받기",
+        "en": "Updated reports"
+      },
+      "description": {
+        "ko": "새 주민이 들어오면 새 버전의 리포트를 결제할 수 있고, 지난 버전은 보관됩니다.",
+        "en": "When new residents join, the owner can buy a new version of the report while earlier versions are kept."
+      }
+    },
+    {
+      "title": {
+        "ko": "스토리 이미지",
+        "en": "Story images"
+      },
+      "description": {
+        "ko": "마을과 특별 캐릭터를 9:16 이미지로 만들어 공유하거나 저장할 수 있습니다.",
+        "en": "The village and special character can be shared or saved as 9:16 images."
+      }
+    }
+  ],
+  "techStack": [
+    {
+      "category": "language",
+      "items": ["TypeScript"]
+    },
+    {
+      "category": "frontend",
+      "items": ["Next.js", "React", "Tailwind CSS"]
+    },
+    {
+      "category": "backend",
+      "items": ["Firebase Authentication"]
+    },
+    {
+      "category": "ai-ml",
+      "items": ["Claude API"]
+    },
+    {
+      "category": "database",
+      "items": ["Cloud Firestore"]
+    },
+    {
+      "category": "infra",
+      "items": ["Netlify"]
+    },
+    {
+      "category": "tooling",
+      "items": ["Three.js"]
+    },
+    {
+      "category": "other",
+      "items": ["Groble"]
+    }
+  ],
+  "techNotes": {
+    "TypeScript": {
+      "ko": "화면, 서버 API, 집계·결제 로직",
+      "en": "Screens, server API, and aggregation and payment logic"
+    },
+    "Next.js": {
+      "ko": "모바일 화면, 서버 API, 링크 미리보기 이미지",
+      "en": "Mobile screens, server API, and link preview images"
+    },
+    "React": {
+      "ko": "설문, 마을, 리포트 화면",
+      "en": "Survey, village, and report screens"
+    },
+    "Tailwind CSS": {
+      "ko": "화면 스타일",
+      "en": "Screen styling"
+    },
+    "Firebase Authentication": {
+      "ko": "마을 주인의 구글 로그인",
+      "en": "Google sign-in for village owners"
+    },
+    "Claude API": {
+      "ko": "글 검열, 캐릭터 문구, 분석 리포트 본문",
+      "en": "Text moderation, character copy, and report text"
+    },
+    "Cloud Firestore": {
+      "ko": "마을, 주민, 리포트, 주문 저장",
+      "en": "Storage for villages, residents, reports, and orders"
+    },
+    "Netlify": {
+      "ko": "배포와 리포트 작성용 백그라운드 함수",
+      "en": "Hosting and a background function for writing reports"
+    },
+    "Three.js": {
+      "ko": "캐릭터 파츠와 마을 그림을 이미지 파일로 렌더링하는 제작 도구",
+      "en": "Asset tools that render character parts and village art to image files"
+    },
+    "Groble": {
+      "ko": "리포트 결제창과 결제 웹훅",
+      "en": "Report checkout and payment webhooks"
+    }
+  },
+  "aiTools": ["Claude Code"],
+  "deployment": {
+    "status": "live",
+    "platform": "Netlify",
+    "url": "https://somun-village.netlify.app",
+    "checkedAt": "2026-12-27"
+  },
+  "architecture": {
+    "ko": "브라우저는 Cloud Firestore에 직접 접근하지 않고, Next.js 서버 API가 읽고 씁니다. 결제 결과는 그로블 웹훅으로 받아 주문과 마을 상태에 반영합니다. 리포트 본문은 Netlify 백그라운드 함수가 Claude API를 호출해 작성하고, 화면은 작성 상태를 주기적으로 확인합니다.",
+    "en": "The browser never accesses Cloud Firestore directly; the Next.js server API reads and writes it. Payment results arrive through Groble webhooks and update the order and village. A Netlify background function calls the Claude API to write the report while the screen periodically checks its status."
+  },
+  "outcomes": [
+    {
+      "ko": "THE해커톤 : CAMPUS × Groble 연합 해커톤 3위 (평가 기준: 대회 기간 실제 매출액, 40,600원)",
+      "en": "Placed 3rd at the THEHACK : CAMPUS × Groble joint hackathon, judged on actual sales during the event (KRW 40,600)"
+    },
+    {
+      "ko": "2026년 12월 27일 기준 누적 결제 15건, 매출 43,500원 (환불 제외)",
+      "en": "Reached 15 payments and KRW 43,500 in total sales as of December 27, 2026, excluding refunds"
+    },
+    {
+      "ko": "2026년 12월 27일 기준 마을 140개 생성, 캐릭터 587명 입주 (시험용 마을이 포함됐을 수 있음)",
+      "en": "Recorded 140 villages and 587 resident characters as of December 27, 2026 (may include test villages)"
+    },
+    {
+      "ko": "해커톤에서 결과물 발표",
+      "en": "Presented the project at the hackathon"
+    }
+  ],
+  "challenges": [
+    {
+      "problem": {
+        "ko": "약 30초 걸리는 리포트 작성이 배포 서버 함수의 10초 제한에 걸려 중단됨",
+        "en": "Report writing took about 30 seconds and was cut off by the deployed server function's 10-second limit"
+      },
+      "solution": {
+        "ko": "작성 작업을 Netlify 백그라운드 함수로 옮기고 화면은 상태만 확인하도록 변경",
+        "en": "Moved the writing job to a Netlify background function and had the screen check only its status"
+      }
+    },
+    {
+      "problem": {
+        "ko": "로그인 라이브러리의 모듈 형식 충돌로 배포된 서버 API가 모두 500 오류를 반환함",
+        "en": "A module format conflict in an authentication library made every deployed server API return a 500 error"
+      },
+      "solution": {
+        "ko": "firebase-admin의 인증 모듈을 쓰지 않고 jose로 로그인 토큰을 직접 검증하도록 변경",
+        "en": "Stopped using firebase-admin's auth module and verified sign-in tokens directly with jose"
+      }
+    },
+    {
+      "problem": {
+        "ko": "인스타그램 앱 안 브라우저에서는 구글 로그인을 할 수 없음",
+        "en": "Google sign-in was unavailable in Instagram's in-app browser"
+      },
+      "solution": {
+        "ko": "안드로이드는 크롬으로 넘기고, 아이폰은 사파리로 여는 버튼과 안내를 추가",
+        "en": "Redirected Android users to Chrome and added a button and instructions for opening Safari on iPhone"
+      }
+    }
+  ],
+  "learnings": [
+    {
+      "ko": "처음으로 수익화한 프로젝트로, 결제뿐 아니라 환불과 중복 결제까지 처리해야 실제로 판매할 수 있다는 점을 배웠습니다.",
+      "en": "Learned from my first monetized project that selling a real product means handling refunds and duplicate payments as well as checkout."
+    }
+  ],
+  "highlights": [
+    {
+      "ko": "실제 매출로 겨룬 해커톤에서 3위",
+      "en": "Placed 3rd in a hackathon judged on actual sales"
+    },
+    {
+      "ko": "결제되면 리포트를 열고 전체 환불되면 다시 잠그는 처리를 웹훅으로 자동화",
+      "en": "Automated report unlocking on payment and re-locking on full refunds with webhooks"
+    },
+    {
+      "ko": "친구들의 답을 집계해 Claude API로 분석 리포트 작성",
+      "en": "Generated analysis reports from friends' answers with the Claude API"
+    }
+  ],
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/THEHACK-GROBLE-TEAM4/somun-village"
+    },
+    {
+      "type": "demo",
+      "url": "https://somun-village.netlify.app"
+    }
+  ],
+  "related": ["thehack-campus-korea-university"],
+  "tags": ["web", "mobile", "ai", "payments"],
+  "logo": "/images/projects/friendvill/logo.png",
+  "thumbnail": "/images/projects/friendvill/thumbnail.png",
+  "screenshots": [
+    {
+      "src": "/images/projects/friendvill/01-home-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "첫 화면과 구글 로그인 버튼, 겨울 디자인",
+        "en": "Landing screen with the Google sign-in button, winter design"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/03-survey-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "설문 12번째 문항과 만들어지는 캐릭터 (예시 데이터)",
+        "en": "Survey question 12 with the character taking shape (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/05-character-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "완성된 캐릭터와 이름 짓기 (예시 데이터)",
+        "en": "The finished character and its naming step (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/07-village-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "주민 8명이 모인 마을 (예시 데이터)",
+        "en": "A village with eight residents (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/09-profile-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "주민 프로필 카드 (예시 데이터)",
+        "en": "A resident's profile card (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/11-card-winter.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "리포트의 특별 캐릭터 카드와 능력치 (예시 데이터)",
+        "en": "The report's special character card with its stats (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/13-report.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "Claude가 쓴 리포트 본문 (예시 데이터)",
+        "en": "Report text written by Claude (sample data)"
+      }
+    },
+    {
+      "src": "/images/projects/friendvill/08-village-original.png",
+      "kind": "mobile",
+      "alt": {
+        "ko": "기본 디자인의 마을 (예시 데이터)",
+        "en": "The village in the original design (sample data)"
+      }
+    }
+  ]
+}
