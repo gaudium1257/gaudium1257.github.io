@@ -9,8 +9,8 @@
     "en": "A web escape-room game solved with the browser's developer tools"
   },
   "summary": {
-    "ko": "브라우저 개발자 도구를 써야 풀리는 8단계 웹 방탈출 게임입니다. KWEB 학회에서 3명이 개발하고 있으며, 저는 백엔드와 배포를 맡아 Vercel 서버리스 API 4개와 Supabase(PostgreSQL) DB를 설계하고 구현했습니다. 서버가 시작 시각을 기록해 클리어 기록을 계산하고 랭킹을 관리합니다.",
-    "en": "An eight-stage web escape-room game that can only be solved with the browser's developer tools. It is being built by a team of three in the KWEB club, where I handled the backend and deployment, designing and building four Vercel serverless APIs and the Supabase (PostgreSQL) database. The server records each session's start time to compute clear times and manage the ranking."
+    "ko": "브라우저 개발자 도구를 써야 풀리는 8단계 웹 방탈출 게임입니다. KWEB 학회에서 3명이 개발하고 있으며, 저는 백엔드와 배포를 맡아 Vercel 서버리스 API 7개와 Supabase(PostgreSQL) DB를 설계하고 구현했습니다. 서버가 시작 시각을 기록해 클리어 기록을 계산하고 랭킹을 관리합니다.",
+    "en": "An eight-stage web escape-room game that can only be solved with the browser's developer tools. It is being built by a team of three in the KWEB club, where I handled the backend and deployment, designing and building seven Vercel serverless APIs and the Supabase (PostgreSQL) database. The server records each session's start time to compute clear times and manage the ranking."
   },
   "category": "club",
   "status": "in-progress",
@@ -173,8 +173,8 @@
       "en": "Game screen and puzzle styles"
     },
     "Vercel Functions": {
-      "ko": "세션 시작·퍼즐 응답·최종 키 검증·랭킹 API",
-      "en": "Session start, puzzle response, final key verification and ranking APIs"
+      "ko": "세션 시작·퍼즐 응답·힌트·진행 확인·최종 키 검증·랭킹·의견 API",
+      "en": "Session start, puzzle response, hint, progress check, final key verification, ranking and feedback APIs"
     },
     "Node.js": {
       "ko": "서버리스 함수 런타임 (세션 ID 생성, 요청 본문 처리)",
@@ -202,7 +202,7 @@
     "status": "live",
     "platform": "Vercel",
     "url": "https://f12scaper.vercel.app",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-27"
   },
   "architecture": {
     "ko": "Vanilla JavaScript 클라이언트가 서울 리전의 Vercel 서버리스 함수를 호출하고, 함수는 서버 전용 키로 Supabase PostgreSQL에 접근합니다. 최종 제출은 DB 함수 하나에서 한 트랜잭션으로 처리합니다.",
@@ -273,8 +273,8 @@
   ],
   "highlights": [
     {
-      "ko": "백엔드 API 4개와 Supabase DB 설계·구현",
-      "en": "Designed and built four backend APIs and the Supabase database"
+      "ko": "백엔드 API 7개와 Supabase DB 설계·구현",
+      "en": "Designed and built seven backend APIs and the Supabase database"
     },
     {
       "ko": "PL/pgSQL 함수 하나로 최종 제출을 한 트랜잭션에서 처리",

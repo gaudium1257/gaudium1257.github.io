@@ -568,6 +568,25 @@ export function ContactSection({ content, dict }: Props) {
         </ExternalLink>
       ),
     });
+  if (c.kmong)
+    tiles.push({
+      label: dict.about.facts.kmong,
+      icon: "briefcase",
+      brand: false,
+      node: (
+        <ExternalLink
+          href={c.kmong}
+          newTab={dict.common.newTab}
+          className={cx("min-w-0 wrap-anywhere", LINK)}
+        >
+          <span translate="no">
+            {decodeURIComponent(c.kmong)
+              .replace(/^https?:\/\/(www\.)?kmong\.com\//, "")
+              .replace(/\/$/, "")}
+          </span>
+        </ExternalLink>
+      ),
+    });
   if (c.instagram)
     tiles.push({
       label: "Instagram",

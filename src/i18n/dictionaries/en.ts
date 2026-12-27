@@ -45,7 +45,12 @@ const en: Dictionary = {
   },
   about: {
     photo: "ID photo",
-    facts: { affiliation: "Affiliation", email: "Email", github: "GitHub" },
+    facts: {
+      affiliation: "Affiliation",
+      email: "Email",
+      github: "GitHub",
+      kmong: "Kmong",
+    },
     ctaProjects: "See Projects",
     ctaContact: "Get in Touch",
     contactLead: "Reach me by email or through any of these channels.",

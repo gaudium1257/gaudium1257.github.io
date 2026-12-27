@@ -131,3 +131,10 @@
 - 새 기술 JavaScript·SQL·HTML·Vercel Functions·Supabase·PostgreSQL: 모두 핵심 기술 (사용자 답변)
 - 순서: KUrdination 바로 뒤 (사용자 답변)
 - 관련 활동: KWEB (`related: ["kweb"]`), KWEB 활동 설명에 F12scaper 백엔드·배포 추가
+
+## 업데이트 (2026-12-27)
+
+- API 4개 → 7개 ✅: `api/`에 start, stage5, verify, ranking, hint, progress, feedback. 추가된 3개의 커밋은 모두 gaudium1257 (feedback `fb20944` 2026-12-01, hint·progress `db43880` 2026-12-21, 보강 `5b3516a`). 위 14절의 "`/api/hint` 미구현"은 이 내용으로 대체된다.
+- 배포 확인 ✅: https://f12scaper.vercel.app 의 hint·progress·feedback이 빈 요청에 자체 오류(400)로 응답 (2026-12-27)
+- 추가된 API의 역할: hint = 힌트 제공과 사용 개수 기록, progress = 진행 상황을 서버 기록과 대조, feedback = 플레이어 의견(별점·한 줄) 저장
+- 반영: 요약·핵심 포인트의 개수, Vercel Functions 설명, 배포 확인일. 그 밖의 12월 변경(화면 개편, 조작 검사, 횟수 제한, 후원 등)과 새 화면 캡처는 아직 반영하지 않았다.

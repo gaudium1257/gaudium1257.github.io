@@ -42,7 +42,12 @@ const ko = {
   },
   about: {
     photo: "증명사진",
-    facts: { affiliation: "소속", email: "이메일", github: "GitHub" },
+    facts: {
+      affiliation: "소속",
+      email: "이메일",
+      github: "GitHub",
+      kmong: "크몽",
+    },
     ctaProjects: "프로젝트 보기",
     ctaContact: "연락하기",
     contactLead: "이메일이나 다른 채널로 편하게 연락해 주세요.",
