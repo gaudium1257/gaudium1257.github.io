@@ -183,10 +183,10 @@
   },
   "aiTools": ["Claude Code"],
   "deployment": {
-    "status": "released",
-    "platform": "GitHub Releases",
-    "url": "https://github.com/gaudium1257/Convenient_BOJ/releases/latest",
-    "checkedAt": "2026-11-27"
+    "status": "live",
+    "platform": "Chrome Web Store",
+    "url": "https://chromewebstore.google.com/detail/pljhagfdkkdpgjmkkdpalhdihpopjgem",
+    "checkedAt": "2026-12-27"
   },
   "architecture": {
     "ko": "콘텐츠 스크립트가 서비스 워커에 실행을 요청하면, 서비스 워커가 Wandbox API로 보내거나 Native Messaging으로 로컬 Python 도우미에 중계합니다. 작성한 코드와 설정은 chrome.storage에만 저장하고 별도 서버는 없습니다.",
@@ -275,6 +275,10 @@
     }
   ],
   "links": [
+    {
+      "type": "store",
+      "url": "https://chromewebstore.google.com/detail/pljhagfdkkdpgjmkkdpalhdihpopjgem"
+    },
     {
       "type": "github",
       "url": "https://github.com/gaudium1257/Convenient_BOJ"

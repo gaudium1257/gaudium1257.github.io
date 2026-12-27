@@ -154,3 +154,8 @@
 - 새 기술: Chrome Extensions·Chrome Native Messaging·Puppeteer·Wandbox API = 핵심, PowerShell·CodeMirror = 보조 (사용자 답변)
 - GitHub Actions: 이 프로젝트에서 릴리스 파이프라인을 직접 구성해 핵심 기술로 올림 (사용자 답변)
 - 순서: 헬로 바이브 바로 뒤 (사용자 답변)
+
+## 업데이트 (2026-12-27)
+
+- 크롬 웹 스토어 심사 통과·공개 ✅: "Convenient BOJ - 편한 백준", v1.6.2 (2026-11-27 업데이트). https://chromewebstore.google.com/detail/pljhagfdkkdpgjmkkdpalhdihpopjgem HTTP 200, 페이지 제목 확인 (2026-12-27)
+- 반영: `links`에 스토어 링크 추가, `deployment` = live / Chrome Web Store / 스토어 주소. 위 7절의 "심사 중"과 14절의 "스토어 링크 제외"는 이 내용으로 대체된다. GitHub Releases 링크는 그대로 둔다.
