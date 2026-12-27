@@ -88,6 +88,10 @@
         {
           "name": "CodeMirror",
           "home": false
+        },
+        {
+          "name": "Web Audio API",
+          "home": false
         }
       ]
     },
