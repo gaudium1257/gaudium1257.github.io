@@ -6,7 +6,10 @@ import { TechIcon } from "./tech-icons";
 import { cx, LABEL_COLS } from "./ui";
 
 export const NODE =
-  "press inline-flex min-h-8 items-center gap-1.5 rounded-node border border-line bg-white px-2.5 py-1 text-sm font-medium text-ink-2 transition-colors hover:border-primary hover:text-primary active:bg-primary-50";
+  "press relative inline-flex min-h-8 items-center gap-1.5 rounded-node border border-line bg-white px-2.5 py-1 text-sm font-medium text-ink-2 transition-colors hover:border-primary hover:text-primary active:bg-primary-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:inset-x-0";
+
+/** Wrapped nodes: touch screens get the row gap their 44px hit areas need. */
+export const NODE_GAP = "gap-1.5 pointer-coarse:gap-y-3";
 
 /** Static tech label in project entries; highlighted when it matches the active filter. */
 export function TechChip({
@@ -88,20 +91,23 @@ export function TechList({
     .map((g) => ({ ...g, items: g.items.filter((n) => !skip?.has(n)) }))
     .filter((g) => g.items.length);
   return (
-    <dl aria-label={dict.skills.label} className="grid gap-y-2.5">
+    <dl
+      aria-label={dict.skills.label}
+      className="grid gap-y-2.5 pointer-coarse:gap-y-3"
+    >
       {groups.map((g) => (
         // a spec sheet: one row per category, labels in a fixed column
         <div key={g.category} className={cx(LABEL_COLS, "items-start")}>
           <dt
             className={cx(
               "flex items-center text-sm text-muted",
-              link ? "min-h-10" : "min-h-7",
+              link ? "min-h-8" : "min-h-7",
             )}
           >
             {dict.skills.category[g.category]}
           </dt>
           <dd className="min-w-0">
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className={cx("flex flex-wrap", NODE_GAP)}>
               {g.items.map((name) =>
                 link ? (
                   <TechNode
@@ -178,7 +184,7 @@ export function StackRows({
                 {g.label ?? dict.skills.category[g.category]}
               </dt>
               <dd>
-                <ul className="flex flex-wrap gap-1.5">
+                <ul className={cx("flex flex-wrap", NODE_GAP)}>
                   {g.names.map((name) => {
                     if (!usage.has(name))
                       return (

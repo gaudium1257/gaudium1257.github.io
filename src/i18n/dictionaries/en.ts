@@ -36,7 +36,7 @@ const en: Dictionary = {
   copy: {
     idle: "Copy",
     done: "Copied",
-    failed: "Copy Failed",
+    failed: "Failed",
     hint: "Couldn’t copy. The text is selected, so copy it by hand.",
     emailSr: { pre: "", post: " email address" },
     discordSr: { pre: "", post: " Discord username" },
@@ -82,6 +82,8 @@ const en: Dictionary = {
     filterCleared: "Cleared the filter. Showing all projects.",
     filterNone: "None of the projects shown here use it.",
     filterNoneLink: "See It in the Project List",
+    filterMissing:
+      "The filter in this address doesn’t exist, so the list isn’t filtered.",
     filterLabel: "Filter by Technology",
     activityFilterLabel: "Filter by Activity",
     activityFilterStatus: "Projects from {activity}",

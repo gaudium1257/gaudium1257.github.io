@@ -6,6 +6,10 @@ export const STRETCH =
 export const ENTRY_FOCUS =
   "has-[[data-stretch]:focus-visible]:outline-2 has-[[data-stretch]:focus-visible]:-outline-offset-2 has-[[data-stretch]:focus-visible]:outline-primary";
 
+/** A 24px text link gets a 44px hit area on touch screens (its look and the layout stay). */
+export const TAP =
+  "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-inset-x-0.5";
+
 /** Label/value rows (detail tech list, AI tools row): one fixed label column. */
 export const LABEL_COLS =
   "grid grid-cols-[5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]";

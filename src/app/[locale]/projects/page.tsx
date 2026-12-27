@@ -119,6 +119,7 @@ export default async function ProjectsPage({
                             data-label={name}
                             className={cx(
                               NODE,
+                              "group/act",
                               "aria-[current=true]:border-primary aria-[current=true]:bg-primary aria-[current=true]:text-white aria-[current=true]:hover:border-primary-700 aria-[current=true]:hover:bg-primary-700 aria-[current=true]:hover:text-white aria-[current=true]:active:bg-primary-700",
                             )}
                           >
@@ -126,7 +127,7 @@ export default async function ProjectsPage({
                             {name}
                             <span
                               aria-hidden="true"
-                              className="tabular-nums opacity-70"
+                              className="tabular-nums opacity-70 group-aria-[current=true]/act:opacity-100"
                             >
                               {n}
                             </span>
@@ -154,6 +155,7 @@ export default async function ProjectsPage({
               clearedMessage={dict.projects.filterCleared}
               noneMessage={dict.projects.filterNone}
               noneLink={dict.projects.filterNoneLink}
+              missingMessage={dict.projects.filterMissing}
             />
             <ol
               data-project-list

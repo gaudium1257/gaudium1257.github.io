@@ -6,7 +6,7 @@ import { fill, formatNumber, formatYm, formatYmd } from "@/lib/format";
 import { repoOf, snapshotDate } from "@/lib/github";
 import { BrandText } from "./brand-text";
 import { Icon } from "./icons";
-import { cx, LINK } from "./ui";
+import { cx, LINK, TAP } from "./ui";
 
 export const GitHubMark = () => <Icon name="github" />;
 
@@ -55,7 +55,8 @@ export function RepoLine({
         href={repo.url}
         newTab={newTab}
         className={cx(
-          "relative z-10 inline-flex min-h-6 items-center gap-1.5 font-medium wrap-anywhere",
+          TAP,
+          "z-10 inline-flex min-h-6 items-center gap-1.5 font-medium wrap-anywhere",
           LINK,
         )}
       >
@@ -119,7 +120,7 @@ export function RepoCard({
         <ExternalLink
           href={repo.url}
           newTab={newTab}
-          className={cx("wrap-anywhere", LINK)}
+          className={cx(TAP, "inline-block wrap-anywhere", LINK)}
         >
           {/* a narrow card breaks after the owner's slash before it splits the repo name */}
           <span translate="no">

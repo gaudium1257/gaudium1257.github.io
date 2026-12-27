@@ -13,7 +13,7 @@ import { groupedStack, projectTechSlugs } from "@/lib/tech";
 import { Capture, ProjectMark } from "./media";
 import { RepoLine } from "./repo";
 import { TechChip } from "./tech";
-import { cx, ENTRY_FOCUS, LINK, STRETCH } from "./ui";
+import { cx, ENTRY_FOCUS, LINK, STRETCH, TAP } from "./ui";
 
 export function LiveBadge({ label }: { label: string }) {
   return (
@@ -54,7 +54,7 @@ export function RelatedLinks({
         <a
           key={r.id}
           href={itemHref(locale, r.id, r.kind, onHome)}
-          className={cx("relative z-10 font-medium", LINK)}
+          className={cx(TAP, "z-10 font-medium", LINK)}
         >
           <span className="sr-only">{dict.kind[r.kind]}: </span>
           {t(r.title, locale)}

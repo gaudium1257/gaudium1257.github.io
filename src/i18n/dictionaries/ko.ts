@@ -33,7 +33,7 @@ const ko = {
   copy: {
     idle: "복사",
     done: "복사됨",
-    failed: "복사 실패",
+    failed: "실패",
     hint: "복사하지 못했어요. 선택된 글자를 직접 복사해 주세요.",
     emailSr: { pre: "이메일 주소 ", post: "" },
     discordSr: { pre: "Discord 사용자명 ", post: "" },
@@ -79,6 +79,7 @@ const ko = {
     filterCleared: "필터를 해제했어요. 모든 프로젝트를 보여 줘요.",
     filterNone: "여기 보이는 프로젝트 중에는 없어요.",
     filterNoneLink: "프로젝트 목록에서 보기",
+    filterMissing: "주소에 적힌 필터가 없어요. 거르지 않은 목록을 보여 줘요.",
     filterLabel: "기술로 거르기",
     activityFilterLabel: "활동으로 거르기",
     activityFilterStatus: "{activity}에서 만든 프로젝트",

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { BrandText } from "./brand-text";
+import { cx } from "./ui";
 
 type Text = { idle: string; done: string; failed: string; hint: string };
 
@@ -70,12 +71,25 @@ export function CopyButton({
         className="relative z-10 inline-flex h-7 shrink-0 items-center rounded-tag border border-line bg-white px-2 text-sm font-medium text-ink-2 transition-colors after:absolute after:-inset-2 hover:border-edge hover:text-ink active:bg-primary-50 data-[done=fail]:border-award data-[done=fail]:text-award data-[done=true]:border-live data-[done=true]:text-live"
       >
         {sr.pre && <span className="sr-only">{sr.pre}</span>}
-        <span>
-          {state === "done"
-            ? text.done
-            : state === "fail"
-              ? text.failed
-              : text.idle}
+        {/* every label sits in the same cell, so the button keeps the widest one's width */}
+        <span className="grid justify-items-center">
+          {(
+            [
+              ["idle", text.idle],
+              ["done", text.done],
+              ["fail", text.failed],
+            ] as const
+          ).map(([key, label]) => (
+            <span
+              key={key}
+              className={cx(
+                "col-start-1 row-start-1",
+                key !== state && "invisible",
+              )}
+            >
+              {label}
+            </span>
+          ))}
         </span>
         {sr.post && (
           <span className="sr-only">
