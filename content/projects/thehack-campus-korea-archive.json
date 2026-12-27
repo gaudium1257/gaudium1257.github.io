@@ -172,7 +172,7 @@
     "status": "live",
     "platform": "Vercel",
     "url": "https://the-hack-campus-korea-archive.vercel.app",
-    "checkedAt": "2026-11-13"
+    "checkedAt": "2026-12-27"
   },
   "architecture": {
     "ko": "콘텐츠는 TypeScript 데이터 파일에 두고 Next.js가 정적 페이지로 만듭니다. 결과물 페이지는 서버에서 각 서비스의 응답 코드와 X-Frame-Options·CSP를 확인한 뒤, 허용되면 클라이언트에서 iframe으로 띄웁니다.",
