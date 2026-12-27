@@ -54,8 +54,6 @@ export function generateStaticParams() {
 const BADGE =
   "mt-4 flex w-fit max-w-full items-start gap-2.5 rounded-panel bg-white px-4 py-2.5 text-sm ring-1 ring-primary-100";
 
-const newestFirst = (projects: Project[]) =>
-  [...projects].sort((a, b) => b.period.start.localeCompare(a.period.start));
 const findProject = (slug: string) =>
   getContent().projects.find((p) => p.id === slug);
 
@@ -500,10 +498,10 @@ export default async function ProjectPage({
   );
 
   const blocks = BLOCKS.filter((b) => b.has(ctx));
-  const order = newestFirst(projects);
-  const i = order.findIndex((q) => q.id === p.id);
-  const prev = order[i - 1];
-  const next = order[i + 1];
+  // same order as the home and list cards (content/project-order.json)
+  const i = projects.findIndex((q) => q.id === p.id);
+  const prev = projects[i - 1];
+  const next = projects[i + 1];
   const pagerLink = (q: Project | undefined, label: string, right: boolean) => {
     const cls = cx(
       "group block py-6 active:bg-primary-50",

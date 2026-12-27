@@ -436,6 +436,14 @@
   "links": [
     {
       "type": "demo",
+      "url": "https://www.showroomz.co.kr",
+      "label": {
+        "ko": "랜딩 페이지",
+        "en": "Landing page"
+      }
+    },
+    {
+      "type": "demo",
       "url": "https://seller.showroomz.co.kr/",
       "label": {
         "ko": "파트너센터 (개발 중)",
@@ -448,14 +456,6 @@
       "label": {
         "ko": "쇼룸 스튜디오 (개발 중)",
         "en": "Showroom studio (in development)"
-      }
-    },
-    {
-      "type": "demo",
-      "url": "https://www.showroomz.co.kr",
-      "label": {
-        "ko": "랜딩 페이지",
-        "en": "Landing page"
       }
     },
     {
