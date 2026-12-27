@@ -1,12 +1,14 @@
 "use client";
 
-import { animate } from "motion";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { reducedMotion } from "@/lib/reduced-motion";
+import { EASE_OUT, springTiming } from "@/lib/spring";
 
 type Kind = "tech" | "activity";
-type Status = { kind: Kind; slug: string; label: string; n: number } | null;
+/** `missing`: the address asked for a filter this page does not offer */
+type Status =
+  { kind: Kind; slug: string; label: string; n: number } | "missing" | null;
 
 /** A filter link's key: "tech:react" (`a[data-tech]`) or "activity:kweb" (`a[data-activity]`). */
 const keyOf = (a: HTMLElement) =>
@@ -16,6 +18,42 @@ const parse = (key: string) => {
   return [key.slice(0, i) as Kind, key.slice(i + 1)] as const;
 };
 const PLACEHOLDER = /\{(?:tech|activity)\}/;
+
+const LEAVE = "filter-leave";
+const opacityOf = (li: HTMLElement) => getComputedStyle(li).opacity;
+const settle = (li: HTMLElement) =>
+  li.getAnimations().forEach((a) => a.cancel());
+const leave = (li: HTMLElement) => {
+  const a = li.animate(
+    { opacity: [opacityOf(li), "0"], scale: ["1", "0.97"] },
+    { duration: 160, easing: "ease-in", fill: "forwards" },
+  );
+  a.id = LEAVE;
+  return a.finished.catch(() => {}); // cancelled: the card stays after all
+};
+/** a card the previous click was fading out, but the new one keeps */
+const comeBack = (li: HTMLElement) => {
+  const fades = li.getAnimations().filter((a) => a.id === LEAVE);
+  if (!fades.length) return;
+  const from = opacityOf(li);
+  fades.forEach((a) => a.cancel());
+  li.animate({ opacity: [from, "1"] }, { duration: 160, easing: EASE_OUT });
+};
+const glide = (li: HTMLElement, old: DOMRect) => {
+  const now = li.getBoundingClientRect();
+  const x = old.left - now.left;
+  const y = old.top - now.top;
+  if (x || y)
+    li.animate(
+      { translate: [`${x}px ${y}px`, "0px 0px"] },
+      springTiming(380, 34),
+    );
+};
+const arrive = (li: HTMLElement, delay: number) =>
+  li.animate(
+    { opacity: ["0", "1"], translate: ["0px 16px", "0px 0px"] },
+    { duration: 300, delay, easing: EASE_OUT, fill: "backwards" },
+  );
 
 /**
  * Project filter for a list, by tech or by activity (one at a time). Filter nodes are real links
@@ -31,6 +69,7 @@ export function FilterBar({
   clearedMessage,
   noneMessage,
   noneLink,
+  missingMessage,
   listHref,
 }: {
   template: string;
@@ -40,6 +79,8 @@ export function FilterBar({
   clearedMessage: string;
   noneMessage: string;
   noneLink: string;
+  /** shown when the address names a filter this page does not offer */
+  missingMessage: string;
   listHref?: string;
 }) {
   const [status, setStatus] = useState<Status>(null);
@@ -71,65 +112,55 @@ export function FilterBar({
       const of = kind === "tech" ? li.dataset.techs : li.dataset.activities;
       return (of ?? "").split(" ").includes(slug);
     };
-    let running: { stop: () => void }[] = [];
-    /**
-     * Cards that stay glide from their old spot to the new one (FLIP), leaving cards fade out
-     * first, arriving ones rise in. Without motion (or on load) the list just switches.
-     */
-    const change = async (key: string | null, announce: boolean) => {
-      running.forEach((a) => a.stop());
-      running = [];
-      if (reducedMotion()) return apply(key, announce);
-      const leaving = entries.filter((li) => shown(li) && !hits(li, key));
-      const arriving = entries.filter((li) => !shown(li) && hits(li, key));
-      const fades = leaving.map((li) =>
-        animate(li, { opacity: 0, scale: 0.97 }, { duration: 0.16 }),
-      );
-      running.push(...fades);
-      await Promise.all(fades);
-      leaving.forEach((li) =>
-        Object.assign(li.style, { opacity: "", transform: "" }),
-      );
-      const before = new Map(
-        entries.filter(shown).map((li) => [li, li.getBoundingClientRect()]),
-      );
-      flushSync(() => apply(key, announce));
-      for (const li of entries.filter(shown)) {
-        const was = before.get(li);
-        if (!was) continue;
-        const now = li.getBoundingClientRect();
-        const x = was.left - now.left;
-        const y = was.top - now.top;
-        if (x || y)
-          running.push(
-            animate(
-              li,
-              { x: [x, 0], y: [y, 0] },
-              {
-                type: "spring",
-                stiffness: 380,
-                damping: 34,
-              },
-            ),
-          );
-      }
-      arriving.forEach((li, i) =>
-        running.push(
-          animate(
-            li,
-            { opacity: [0, 1], y: [16, 0] },
-            { duration: 0.3, delay: 0.04 * i, ease: [0.22, 1, 0.36, 1] },
-          ),
-        ),
-      );
-    };
-    const apply = (key: string | null, announce: boolean) => {
-      const was = current.current;
+    // the choice shows on the pressed node at once; the list follows
+    const select = (key: string | null) => {
       current.current = key;
-      const [kind, slug] = key ? parse(key) : (["tech", null] as const);
       links.forEach((a) =>
         a.setAttribute("aria-current", String(keyOf(a) === key)),
       );
+    };
+    let turn = 0;
+    /**
+     * Cards that stay glide from their old spot to the new one (FLIP), leaving cards fade out
+     * first, arriving ones rise in. Without motion the list just switches. Browser animations
+     * (not inline styles) carry all of it, so a card is back to normal the moment one ends or is
+     * cancelled. A newer click takes over: resolves false for the one it replaced.
+     */
+    const change = async (key: string | null, announce: boolean) => {
+      const mine = ++turn;
+      const was = current.current;
+      select(key);
+      if (!reducedMotion()) {
+        const visible = entries.filter(shown);
+        visible.filter((li) => hits(li, key)).forEach(comeBack);
+        await Promise.all(
+          visible.filter((li) => !hits(li, key)).map((li) => leave(li)),
+        );
+        if (mine !== turn) return false;
+      }
+      const before = new Map(
+        entries.filter(shown).map((li) => [li, li.getBoundingClientRect()]),
+      );
+      flushSync(() => apply(key, was, announce));
+      entries.forEach(settle);
+      if (reducedMotion()) return true;
+      const now = entries.filter(shown);
+      const arriving = now.filter((li) => !before.has(li));
+      for (const li of now) {
+        const old = before.get(li);
+        if (old) glide(li, old);
+      }
+      const step = Math.min(40, 100 / Math.max(1, arriving.length - 1));
+      arriving.forEach((li, i) => arrive(li, step * i));
+      return true;
+    };
+    const apply = (
+      key: string | null,
+      was: string | null,
+      announce: boolean,
+      missing = false,
+    ) => {
+      const [kind, slug] = key ? parse(key) : (["tech", null] as const);
       let n = 0;
       for (const li of entries) {
         const hit = hits(li, key);
@@ -148,7 +179,7 @@ export function FilterBar({
       if (slug) url.searchParams.set(kind, slug);
       history.replaceState(history.state, "", url);
       const label = links.find((a) => keyOf(a) === key)?.dataset.label ?? "";
-      setStatus(slug ? { kind, slug, label, n } : null);
+      setStatus(slug ? { kind, slug, label, n } : missing ? "missing" : null);
       if (slug && announce)
         say(
           tpl(kind).replace(PLACEHOLDER, label) +
@@ -162,9 +193,9 @@ export function FilterBar({
       const a = ev.currentTarget as HTMLAnchorElement;
       const kbd = ev.detail === 0;
       const next = current.current === keyOf(a) ? null : keyOf(a);
-      void change(next, !(kbd && next));
-      // measure and move only after React has rendered the bar (it is hidden while empty)
-      requestAnimationFrame(() => {
+      void change(next, !(kbd && next)).then((done) => {
+        if (!done) return;
+        // the bar and the new list are in place now: bring them on screen if they are below it
         const list = document.querySelector("[data-project-list]");
         if (list && list.getBoundingClientRect().top > innerHeight - 160)
           document
@@ -175,12 +206,16 @@ export function FilterBar({
     };
     links.forEach((a) => a.addEventListener("click", onClick));
     const params = new URLSearchParams(location.search);
-    for (const kind of ["tech", "activity"] as const) {
-      const q = params.get(kind);
-      if (q && links.some((a) => keyOf(a) === `${kind}:${q}`)) {
-        apply(`${kind}:${q}`, false);
-        break;
-      }
+    const asked = (["tech", "activity"] as const)
+      .filter((kind) => params.get(kind))
+      .map((kind) => `${kind}:${params.get(kind)}`);
+    const known = asked.find((key) => links.some((a) => keyOf(a) === key));
+    if (known) {
+      select(known);
+      apply(known, null, false);
+    } else if (asked.length) {
+      apply(null, null, false, true); // also drops the dead filter from the address
+      say(missingMessage);
     }
     const onClear = () => {
       const was = links.find((a) => keyOf(a) === current.current);
@@ -194,10 +229,18 @@ export function FilterBar({
     };
     // tpl only reads the two template props, both listed here
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [template, activityTemplate, clearedMessage, noneMessage, listHref]);
+  }, [
+    template,
+    activityTemplate,
+    clearedMessage,
+    noneMessage,
+    missingMessage,
+    listHref,
+  ]);
 
   // the tech / activity name stays out of auto-translate: split the sentence around it
-  const [before, after] = (status ? tpl(status.kind) : template).split(
+  const active = status === "missing" ? null : status;
+  const [before, after] = (active ? tpl(active.kind) : template).split(
     PLACEHOLDER,
   );
   return (
@@ -211,17 +254,18 @@ export function FilterBar({
         tabIndex={-1}
         className="text-ui font-medium text-primary-700"
       >
-        {status && (
+        {status === "missing" && missingMessage}
+        {active && (
           <>
             {before}
-            <span translate="no">{status.label}</span>
+            <span translate="no">{active.label}</span>
             {after}
-            {status.n === 0 && listHref && (
+            {active.n === 0 && listHref && (
               <>
                 {" "}
                 <span className="font-normal">{noneMessage}</span>{" "}
                 <a
-                  href={`${listHref}?${status.kind}=${status.slug}`}
+                  href={`${listHref}?${active.kind}=${active.slug}`}
                   className="font-semibold underline underline-offset-4 hover:decoration-2 active:text-ink"
                 >
                   {noneLink}
@@ -231,15 +275,17 @@ export function FilterBar({
           </>
         )}
       </p>
-      <button
-        type="button"
-        onClick={() =>
-          window.dispatchEvent(new Event("portfolio:clear-filter"))
-        }
-        className="relative text-ui font-semibold text-primary underline underline-offset-4 after:absolute after:-inset-2 hover:text-primary-700 hover:decoration-2 active:text-ink"
-      >
-        {clearLabel}
-      </button>
+      {active && (
+        <button
+          type="button"
+          onClick={() =>
+            window.dispatchEvent(new Event("portfolio:clear-filter"))
+          }
+          className="relative text-ui font-semibold text-primary underline underline-offset-4 after:absolute after:-inset-2 hover:text-primary-700 hover:decoration-2 active:text-ink"
+        >
+          {clearLabel}
+        </button>
+      )}
     </div>
   );
 }

@@ -50,8 +50,10 @@ export function generateStaticParams() {
   );
 }
 
-const newestFirst = (projects: Project[]) =>
-  [...projects].sort((a, b) => b.period.start.localeCompare(a.period.start));
+/** White note under the title: where the project was made, the prize it won. */
+const BADGE =
+  "mt-4 flex w-fit max-w-full items-start gap-2.5 rounded-panel bg-white px-4 py-2.5 text-sm ring-1 ring-primary-100";
+
 const findProject = (slug: string) =>
   getContent().projects.find((p) => p.id === slug);
 
@@ -491,12 +493,15 @@ export default async function ProjectPage({
   const shots = galleryShots(p);
   const fullSize = { label: dict.project.fullSize, newTab: dict.common.newTab };
   const repo = repoOf(p);
+  const prizes = getContent().awards.filter((w) =>
+    getRelated(p.id).some((r) => r.id === w.id),
+  );
 
   const blocks = BLOCKS.filter((b) => b.has(ctx));
-  const order = newestFirst(projects);
-  const i = order.findIndex((q) => q.id === p.id);
-  const prev = order[i - 1];
-  const next = order[i + 1];
+  // same order as the home and list cards (content/project-order.json)
+  const i = projects.findIndex((q) => q.id === p.id);
+  const prev = projects[i - 1];
+  const next = projects[i + 1];
   const pagerLink = (q: Project | undefined, label: string, right: boolean) => {
     const cls = cx(
       "group block py-6 active:bg-primary-50",
@@ -557,66 +562,115 @@ export default async function ProjectPage({
               <p className="mt-3 max-w-160 text-lead leading-copy text-ink-2">
                 {t(p.tagline, locale)}
               </p>
-              {/* where it was made: the contest / program behind the project (activities have no section) */}
-              {getActivitiesOf(p.id).map((a) => (
-                <p
-                  key={a.id}
-                  className="mt-4 flex w-fit max-w-full items-start gap-2.5 rounded-panel bg-white px-4 py-2.5 text-sm ring-1 ring-primary-100"
-                >
-                  <Icon name="flag" className="mt-0.5 text-primary" />
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-ink">
-                      {fill(dict.project.madeFor, {
-                        title: t(a.title, locale),
-                      })}
-                    </span>
-                    <span className="block text-muted">
-                      {t(a.organization, locale)} ·{" "}
-                      <span className="tabular-nums">
-                        {formatPeriod(a.period, dict.common.present)}
+              {/* what a visitor came to open: right under the one-liner, on the first screen */}
+              {buttons.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {buttons.map((l) => (
+                    <ExternalLink
+                      key={l.url}
+                      href={l.url}
+                      newTab={dict.common.newTab}
+                      className={cx(BUTTON, "text-left")}
+                    >
+                      <Icon name={linkIcon(l.url, l.type)} />
+                      {l.label
+                        ? t(l.label, locale)
+                        : dict.project.links[l.type]}
+                    </ExternalLink>
+                  ))}
+                </div>
+              )}
+              {/* a prize that belongs to no activity below stands on its own */}
+              {prizes
+                .filter((w) => !getActivitiesOf(w.id).length)
+                .map((w) => (
+                  <p key={w.id} className={BADGE}>
+                    <Icon name="award" className="mt-0.5 text-award" />
+                    <span className="min-w-0">
+                      <span className="block font-bold text-award">
+                        {t(w.prize, locale)}
+                      </span>
+                      <span className="block font-semibold text-ink">
+                        {t(w.title, locale)}
+                      </span>
+                      <span className="block text-muted">
+                        {t(w.organizer, locale)} ·{" "}
+                        <span className="tabular-nums">{formatYm(w.date)}</span>
                       </span>
                     </span>
-                    {/* the activity's own links (e.g. the club's Instagram), unless the project already lists them */}
-                    {a.links
-                      .filter((l) => !p.links.some((pl) => pl.url === l.url))
-                      .map((l) => (
-                        <ExternalLink
-                          key={l.url}
-                          href={l.url}
-                          newTab={dict.common.newTab}
-                          className={cx(
-                            "mt-1.5 inline-flex items-center gap-1.5 font-medium",
-                            LINK,
-                          )}
-                        >
-                          <Icon
-                            name={linkIcon(l.url, l.type)}
-                            className="size-4"
-                          />
-                          {l.label
-                            ? t(l.label, locale)
-                            : dict.project.links[l.type]}
-                        </ExternalLink>
+                  </p>
+                ))}
+              {/* where it was made: the contest / program behind the project (activities have no section) */}
+              {getActivitiesOf(p.id).map((a) => {
+                const won = prizes.filter((w) =>
+                  getActivitiesOf(w.id).some((x) => x.id === a.id),
+                );
+                return (
+                  <p key={a.id} className={BADGE}>
+                    {won.length > 0 ? (
+                      <Icon name="award" className="mt-0.5 text-award" />
+                    ) : (
+                      <Icon name="flag" className="mt-0.5 text-primary" />
+                    )}
+                    <span className="min-w-0">
+                      {won.map((w) => (
+                        <span key={w.id} className="block font-bold text-award">
+                          {t(w.prize, locale)}
+                        </span>
                       ))}
-                    {/* two or more projects from this activity: open them together in the list */}
-                    {(() => {
-                      const n = getActivityProjects(a.id).length;
-                      return n >= 2 ? (
-                        <a
-                          href={`/${locale}/projects/?activity=${a.id}`}
-                          className={cx(
-                            "mt-1.5 flex w-fit items-center gap-1.5 font-medium",
-                            LINK,
-                          )}
-                        >
-                          <Icon name="folder" className="size-4" />
-                          {fill(dict.project.activityAll, { n })}
-                        </a>
-                      ) : null;
-                    })()}
-                  </span>
-                </p>
-              ))}
+                      <span className="block font-semibold text-ink">
+                        {fill(dict.project.madeFor, {
+                          title: t(a.title, locale),
+                        })}
+                      </span>
+                      <span className="block text-muted">
+                        {t(a.organization, locale)} ·{" "}
+                        <span className="tabular-nums">
+                          {formatPeriod(a.period, dict.common.present)}
+                        </span>
+                      </span>
+                      {/* the activity's own links (e.g. the club's Instagram), unless the project already lists them */}
+                      {a.links
+                        .filter((l) => !p.links.some((pl) => pl.url === l.url))
+                        .map((l) => (
+                          <ExternalLink
+                            key={l.url}
+                            href={l.url}
+                            newTab={dict.common.newTab}
+                            className={cx(
+                              "mt-1.5 inline-flex items-center gap-1.5 font-medium",
+                              LINK,
+                            )}
+                          >
+                            <Icon
+                              name={linkIcon(l.url, l.type)}
+                              className="size-4"
+                            />
+                            {l.label
+                              ? t(l.label, locale)
+                              : dict.project.links[l.type]}
+                          </ExternalLink>
+                        ))}
+                      {/* two or more projects from this activity: open them together in the list */}
+                      {(() => {
+                        const n = getActivityProjects(a.id).length;
+                        return n >= 2 ? (
+                          <a
+                            href={`/${locale}/projects/?activity=${a.id}`}
+                            className={cx(
+                              "mt-1.5 flex w-fit items-center gap-1.5 font-medium",
+                              LINK,
+                            )}
+                          >
+                            <Icon name="folder" className="size-4" />
+                            {fill(dict.project.activityAll, { n })}
+                          </a>
+                        ) : null;
+                      })()}
+                    </span>
+                  </p>
+                );
+              })}
             </div>
             <div className="min-w-0 lg:col-span-7 lg:row-span-2 lg:row-start-2">
               {/* the basics (when, who, what role) before the stack: what a reader checks first */}
@@ -655,23 +709,6 @@ export default async function ProjectPage({
                     {p.aiTools.join(", ")}
                   </span>
                 </p>
-              )}
-              {buttons.length > 0 && (
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {buttons.map((l) => (
-                    <ExternalLink
-                      key={l.url}
-                      href={l.url}
-                      newTab={dict.common.newTab}
-                      className={cx(BUTTON, "text-left")}
-                    >
-                      <Icon name={linkIcon(l.url, l.type)} />
-                      {l.label
-                        ? t(l.label, locale)
-                        : dict.project.links[l.type]}
-                    </ExternalLink>
-                  ))}
-                </div>
               )}
             </div>
             {lead && (

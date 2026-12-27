@@ -13,7 +13,7 @@ import { ProjectLogo } from "./media";
 import { ProjectEntry, RelatedLinks } from "./project-entry";
 import { Icon, type IconName } from "./icons";
 import { ExternalLink, GitHubMark } from "./repo";
-import { BUTTON, BUTTON_PRIMARY, cx, LINK } from "./ui";
+import { BUTTON, BUTTON_PRIMARY, cx, LINK, TAP } from "./ui";
 
 type Props = { content: Content; dict: Dictionary; locale: Locale };
 
@@ -245,6 +245,7 @@ export function ProjectsSection({ content, dict, locale }: Props) {
             clearedMessage={dict.projects.filterCleared}
             noneMessage={dict.projects.filterNone}
             noneLink={dict.projects.filterNoneLink}
+            missingMessage={dict.projects.filterMissing}
             listHref={`/${locale}/projects/`}
           />
           <ol
@@ -536,7 +537,7 @@ export function ContactSection({ content, dict }: Props) {
         <a
           href={`mailto:${c.email}`}
           translate="no"
-          className={cx("min-w-0", LINK)}
+          className={cx(TAP, "min-w-0", LINK)}
         >
           <span data-copy-value="email" className="wrap-anywhere">
             {c.email}
@@ -562,7 +563,7 @@ export function ContactSection({ content, dict }: Props) {
         <ExternalLink
           href={c.github}
           newTab={dict.common.newTab}
-          className={cx("min-w-0 wrap-anywhere", LINK)}
+          className={cx(TAP, "min-w-0 wrap-anywhere", LINK)}
         >
           <span translate="no">{ghLabel(c.github)}</span>
         </ExternalLink>
@@ -577,7 +578,7 @@ export function ContactSection({ content, dict }: Props) {
         <ExternalLink
           href={c.kmong}
           newTab={dict.common.newTab}
-          className={cx("min-w-0 wrap-anywhere", LINK)}
+          className={cx(TAP, "min-w-0 wrap-anywhere", LINK)}
         >
           <span translate="no">
             {decodeURIComponent(c.kmong)
@@ -596,7 +597,7 @@ export function ContactSection({ content, dict }: Props) {
         <ExternalLink
           href={c.instagram}
           newTab={dict.common.newTab}
-          className={cx("min-w-0 wrap-anywhere", LINK)}
+          className={cx(TAP, "min-w-0 wrap-anywhere", LINK)}
         >
           <span translate="no">
             @
@@ -618,7 +619,7 @@ export function ContactSection({ content, dict }: Props) {
               <ExternalLink
                 href={c.discord}
                 newTab={dict.common.newTab}
-                className={cx("min-w-0 wrap-anywhere", LINK)}
+                className={cx(TAP, "min-w-0 wrap-anywhere", LINK)}
               >
                 <span translate="no">{ghLabel(c.discord)}</span>
               </ExternalLink>

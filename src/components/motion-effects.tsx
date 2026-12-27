@@ -3,8 +3,7 @@
 import { animate } from "motion";
 import { useEffect } from "react";
 import { reducedMotion } from "@/lib/reduced-motion";
-
-const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
+import { springTiming } from "@/lib/spring";
 
 /**
  * One underline per nav list that slides to the scroll-spy's current link instead of each
@@ -38,16 +37,28 @@ function slideNav() {
         x: box.left - host.left + inset,
         y: box.bottom - host.top - 2,
         width: box.width - inset * 2,
-        opacity: 1,
       };
-      if (first || reducedMotion()) {
-        Object.assign(bar.style, {
-          transform: `translate(${to.x}px, ${to.y}px)`,
-          width: `${to.width}px`,
-          opacity: "1",
-        });
-        first = false;
-      } else animate(bar, to, SPRING);
+      const at = (x: number, y: number) => `translate(${x}px, ${y}px)`;
+      // where it is now, mid-slide included
+      const from = bar.getBoundingClientRect();
+      bar.getAnimations().forEach((m) => m.cancel());
+      Object.assign(bar.style, {
+        transform: at(to.x, to.y),
+        width: `${to.width}px`,
+        opacity: "1",
+      });
+      if (!first && !reducedMotion())
+        bar.animate(
+          {
+            transform: [
+              at(from.left - host.left, from.top - host.top),
+              at(to.x, to.y),
+            ],
+            width: [`${from.width}px`, `${to.width}px`],
+          },
+          springTiming(420, 34),
+        );
+      first = false;
     };
     const watch = new MutationObserver(place);
     ul.querySelectorAll("a[data-nav]").forEach((a) =>
@@ -69,19 +80,22 @@ function slideNav() {
   return () => offs.forEach((off) => off());
 }
 
-/** Buttons and tech nodes (`.press`) dip on press and spring back. */
+/** Buttons and tech nodes (`.press`) dip on press and settle back without a visible wobble. */
 function pressFeedback() {
   let held: HTMLElement | null = null;
   const down = (e: PointerEvent) => {
-    held = (e.target as Element).closest<HTMLElement>(".press");
-    if (held) animate(held, { scale: 0.95 }, { duration: 0.08 });
+    // asked on every press: the visitor can turn motion off while the page is open
+    held = reducedMotion()
+      ? null
+      : (e.target as Element).closest<HTMLElement>(".press");
+    if (held) animate(held, { scale: 0.97 }, { duration: 0.08 });
   };
   const up = () => {
     if (held)
       animate(
         held,
         { scale: 1 },
-        { type: "spring", stiffness: 600, damping: 14 },
+        { type: "spring", stiffness: 600, damping: 34 },
       );
     held = null;
   };
@@ -132,8 +146,8 @@ export function MotionEffects() {
       requestAnimationFrame(() => (root.dataset.smooth = ""));
     if (document.readyState === "complete") smooth();
     else addEventListener("load", smooth, { once: true });
-    const offs = [scrollHome()];
-    if (!reducedMotion()) offs.push(slideNav(), pressFeedback());
+    const offs = [scrollHome(), pressFeedback()];
+    if (!reducedMotion()) offs.push(slideNav());
     return () => offs.forEach((off) => off());
   }, []);
   return null;
