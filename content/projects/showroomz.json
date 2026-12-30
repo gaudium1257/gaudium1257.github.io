@@ -321,6 +321,7 @@
       "en": "Web push notifications in the studio and push notifications in the consumer app"
     }
   },
+  "coreTech": ["TypeScript", "React", "React Native", "Expo", "Tailwind CSS"],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "not-deployed"

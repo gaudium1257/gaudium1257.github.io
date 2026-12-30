@@ -240,6 +240,7 @@
       "en": "Frontend linting, run in CI"
     }
   },
+  "coreTech": ["TypeScript", "React", "Tailwind CSS", "oRPC", "Vite"],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "not-deployed"

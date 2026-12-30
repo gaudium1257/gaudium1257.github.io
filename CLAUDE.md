@@ -28,7 +28,7 @@ Bilingual (ko/en) personal portfolio. Next.js 16 (App Router, static export) + T
 ```
 content/                    ← all portfolio data (JSON), validated by src/content/schema.ts
   profile.json              자기소개 + connect (GitHub, email, Instagram, 크몽, Discord)
-  projects/<id>.json        프로젝트          sources/projects/<id>.md = fact sheet (audit trail)
+  projects/<id>.json        프로젝트          sources/projects/<id>.md = fact sheet (audit trail); coreTech = 상세 맨 위 핵심 기술 최대 6개(소유자가 고름)
   activities/<id>.json      활동(대회·프로그램·학회) — 섹션 없음. 관련 프로젝트 상세에 "…에서 만든 프로젝트" 표지, 프로젝트 2개 이상이면 목록 페이지 "활동으로 거르기"(?activity=<id>, 칩 이름 = shortTitle ?? title)
   awards/<id>.json          수상경력
   skills.json               기술 스택 (names must match projects' techStack; `home: false` = 보조 라이브러리, 홈·카드에선 숨기고 상세에만)

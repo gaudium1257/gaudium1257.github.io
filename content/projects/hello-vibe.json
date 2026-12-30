@@ -209,6 +209,13 @@
       "en": "Bundling the extension and webview code"
     }
   },
+  "coreTech": [
+    "TypeScript",
+    "VS Code Extension API",
+    "Kiro",
+    "Model Context Protocol",
+    "Node.js"
+  ],
   "aiTools": ["Claude Code", "Kiro"],
   "deployment": {
     "status": "released",

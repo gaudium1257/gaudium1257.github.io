@@ -255,6 +255,13 @@
       "en": "Dev server and build, plus a plugin that runs the API handlers locally"
     }
   },
+  "coreTech": [
+    "JavaScript",
+    "SQL",
+    "Vercel Functions",
+    "Supabase",
+    "PostgreSQL"
+  ],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "live",

@@ -195,12 +195,15 @@ export function FilterBar({
       const next = current.current === keyOf(a) ? null : keyOf(a);
       void change(next, !(kbd && next)).then((done) => {
         if (!done) return;
-        // the bar and the new list are in place now: bring them on screen if they are below it
+        // the bar and the new list are in place now: bring them on screen if they are below it, or
+        // above it (home: the stack follows the projects). Letting go of a tech never pulls you up.
+        const bar = document.querySelector("[data-filter-bar]");
         const list = document.querySelector("[data-project-list]");
-        if (list && list.getBoundingClientRect().top > innerHeight - 160)
-          document
-            .querySelector("[data-filter-bar]")
-            ?.scrollIntoView({ block: "start" });
+        if (
+          (list && list.getBoundingClientRect().top > innerHeight - 160) ||
+          (bar && next && bar.getBoundingClientRect().top < 0)
+        )
+          bar?.scrollIntoView({ block: "start" });
         if (kbd && next) textRef.current?.focus({ preventScroll: true });
       });
     };
@@ -217,10 +220,14 @@ export function FilterBar({
       apply(null, null, false, true); // also drops the dead filter from the address
       say(missingMessage);
     }
-    const onClear = () => {
+    const onClear = (ev: Event) => {
       const was = links.find((a) => keyOf(a) === current.current);
-      void change(null, true);
-      was?.focus();
+      const kbd = (ev as CustomEvent<boolean>).detail;
+      // keyboard: back to the pressed node, once the full list has pushed it to its place;
+      // a click or tap stays at the list it is looking at
+      void change(null, true).then(
+        (done) => done && was?.focus({ preventScroll: !kbd }),
+      );
     };
     window.addEventListener("portfolio:clear-filter", onClear);
     return () => {
@@ -278,8 +285,12 @@ export function FilterBar({
       {active && (
         <button
           type="button"
-          onClick={() =>
-            window.dispatchEvent(new Event("portfolio:clear-filter"))
+          onClick={(ev) =>
+            window.dispatchEvent(
+              new CustomEvent("portfolio:clear-filter", {
+                detail: ev.detail === 0, // pressed with the keyboard
+              }),
+            )
           }
           className="relative text-ui font-semibold text-primary underline underline-offset-4 after:absolute after:-inset-2 hover:text-primary-700 hover:decoration-2 active:text-ink"
         >

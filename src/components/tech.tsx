@@ -1,9 +1,9 @@
 import type { Project, Skills } from "@/content/schema";
 import { t, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { groupedStack, TIER, techSlug } from "@/lib/tech";
+import { TIER, techSlug } from "@/lib/tech";
 import { TechIcon } from "./tech-icons";
-import { cx, LABEL_COLS } from "./ui";
+import { cx } from "./ui";
 
 export const NODE =
   "press relative inline-flex min-h-8 items-center gap-1.5 rounded-node border border-line bg-white px-2.5 py-1 text-sm font-medium text-ink-2 transition-colors hover:border-primary hover:text-primary active:bg-primary-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:inset-x-0";
@@ -70,62 +70,31 @@ export function TechNode({
   );
 }
 
-/**
- * Category-grouped tech in the fixed TIER order. `link` → detail-page nodes to the home filter.
- * `skip`: names left out (supporting libraries, listed on their own line by the caller).
- */
-export function TechList({
-  project,
+/** Project page header: a few core techs on one line (nodes to the home filter); the rest is in 기술 스택. */
+export function CoreTech({
+  names,
   dict,
   locale,
-  link = false,
-  skip,
 }: {
-  project: Project;
+  names: string[];
   dict: Dictionary;
   locale: Locale;
-  link?: boolean;
-  skip?: Set<string>;
 }) {
-  const groups = groupedStack(project)
-    .map((g) => ({ ...g, items: g.items.filter((n) => !skip?.has(n)) }))
-    .filter((g) => g.items.length);
   return (
-    <dl
-      aria-label={dict.skills.label}
-      className="grid gap-y-2.5 pointer-coarse:gap-y-3"
+    <ul
+      aria-label={dict.project.coreTech}
+      className={cx("flex flex-wrap", NODE_GAP)}
     >
-      {groups.map((g) => (
-        // a spec sheet: one row per category, labels in a fixed column
-        <div key={g.category} className={cx(LABEL_COLS, "items-start")}>
-          <dt
-            className={cx(
-              "flex items-center text-sm text-muted",
-              link ? "min-h-8" : "min-h-7",
-            )}
-          >
-            {dict.skills.category[g.category]}
-          </dt>
-          <dd className="min-w-0">
-            <ul className={cx("flex flex-wrap", NODE_GAP)}>
-              {g.items.map((name) =>
-                link ? (
-                  <TechNode
-                    key={name}
-                    name={name}
-                    href={`/${locale}/?tech=${techSlug(name)}#projects`}
-                    srText={dict.skills.linkSr}
-                    filter={false}
-                  />
-                ) : (
-                  <TechChip key={name} name={name} />
-                ),
-              )}
-            </ul>
-          </dd>
-        </div>
+      {names.map((name) => (
+        <TechNode
+          key={name}
+          name={name}
+          href={`/${locale}/?tech=${techSlug(name)}#projects`}
+          srText={dict.skills.linkSr}
+          filter={false}
+        />
       ))}
-    </dl>
+    </ul>
   );
 }
 

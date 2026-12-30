@@ -44,6 +44,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <main id="main">
       <Identity {...props} />
       <Band tone="surface">
+        <ProjectsSection {...props} />
+      </Band>
+      {/* activities have no section (owner, 2026.10): they show as a badge on their project's page */}
+      <Band>
+        <AwardsSection {...props} />
+      </Band>
+      {/* after the work it was used in (owner, 2026.12); a pressed tech filters the projects above */}
+      <Band tone="surface">
         <StackMap
           skills={content.skills}
           usage={usage}
@@ -51,13 +59,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           locale={locale}
           title={dict.nav.skills}
         />
-      </Band>
-      <Band>
-        <ProjectsSection {...props} />
-      </Band>
-      {/* activities have no section (owner, 2026.10): they show as a badge on their project's page */}
-      <Band tone="surface">
-        <AwardsSection {...props} />
       </Band>
       <Band>
         <EducationSection {...props} />

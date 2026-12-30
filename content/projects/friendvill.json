@@ -189,6 +189,14 @@
       "en": "Report checkout and payment webhooks"
     }
   },
+  "coreTech": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Cloud Firestore",
+    "Claude API"
+  ],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "live",

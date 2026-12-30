@@ -9,9 +9,9 @@ import type { Dictionary } from "@/i18n/dictionaries";
  */
 export const sections = [
   { id: "about", label: "about" },
-  { id: "skills", label: "skills" },
   { id: "projects", label: "projects" },
   { id: "awards", label: "awards" },
+  { id: "skills", label: "skills" },
   { id: "education", label: "education", wide: true },
   { id: "connect", label: "connect" },
 ] as const satisfies readonly {

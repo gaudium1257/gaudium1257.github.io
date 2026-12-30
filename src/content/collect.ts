@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import { MEDIA_RATIO } from "../lib/media";
+import { CORE_TECH_MAX } from "../lib/tech";
 import {
   Activity,
   Award,
@@ -245,6 +246,11 @@ export function collectContent(): CollectResult {
         warnings.push(`${label}: ${at} is still a TODO placeholder`);
   }
 
+  const supporting = new Set(
+    content.skills.groups.flatMap((g) =>
+      g.items.filter((i) => !i.home).map((i) => i.name),
+    ),
+  );
   for (const p of content.projects) {
     if (
       (p.deployment.status === "live" || p.deployment.status === "released") &&
@@ -262,6 +268,25 @@ export function collectContent(): CollectResult {
         errors.push(
           `project "${p.id}": techNotes["${name}"] has no matching techStack item`,
         );
+
+    // the page header names coreTech as links to the home filter, which only has core techs
+    p.coreTech.forEach((name, i) => {
+      if (!stack.has(name))
+        errors.push(
+          `project "${p.id}": coreTech "${name}" has no matching techStack item`,
+        );
+      else if (supporting.has(name))
+        errors.push(
+          `project "${p.id}": coreTech "${name}" is a supporting library (home: false in skills.json)`,
+        );
+      if (p.coreTech.indexOf(name) !== i)
+        errors.push(`project "${p.id}": coreTech "${name}" is listed twice`);
+    });
+    const core = [...stack].filter((name) => !supporting.has(name));
+    if (!p.coreTech.length && core.length > CORE_TECH_MAX)
+      warnings.push(
+        `project "${p.id}": ${core.length} core techs but no coreTech (pick up to ${CORE_TECH_MAX} for the page header)`,
+      );
 
     // capture boxes never crop, so each file must exist and match its box ratio
     const shots = [
