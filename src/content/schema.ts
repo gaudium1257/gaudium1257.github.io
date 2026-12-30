@@ -173,6 +173,11 @@ export const Project = z.object({
     .min(1),
   /** Where each tech was used in this project, keyed by its exact `techStack` name. Only with evidence. */
   techNotes: z.record(z.string(), Localized).default({}),
+  /**
+   * Up to 6 techs named at the top of the project page, in this order (owner's pick). Needed when the
+   * stack has more than 6 core techs; otherwise all of them show.
+   */
+  coreTech: z.array(z.string().trim().min(1)).max(6).default([]),
   /** AI coding assistants used (e.g. "Claude Code"). Kept out of techStack and shown on its own line. */
   aiTools: z.array(z.string().trim().min(1)).default([]),
   deployment: z.object({

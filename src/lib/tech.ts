@@ -16,6 +16,9 @@ export const TIER: TechCategory[] = [
   "other",
 ];
 
+/** Techs named at the top of a project page (schema: `coreTech`). */
+export const CORE_TECH_MAX = 6;
+
 /** URL-safe slug for a tech name ("Next.js" → "nextjs", "C++" → "cpp", "C#" → "csharp"). */
 export const techSlug = (name: string) =>
   name

@@ -181,6 +181,13 @@
       "en": "Messaging between the extension and the local Python helper"
     }
   },
+  "coreTech": [
+    "JavaScript",
+    "Chrome Extensions",
+    "Python",
+    "Chrome Native Messaging",
+    "Puppeteer"
+  ],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "live",

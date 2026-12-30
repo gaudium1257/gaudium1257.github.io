@@ -155,6 +155,7 @@
   - `links[].type`: github, demo, docs, video, slides, article, store, certificate, other
 - `deployment`가 live·released면 `url`과 `checkedAt`(이번에 접속 확인한 날짜)을 넣는다.
 - `techNotes`: 키는 `techStack` 이름과 똑같이. 새 기술에는 어디에 썼는지 한 줄을 근거와 함께 쓰고, 빠진 기술의 설명은 지운다. 누가 만들었는지는 쓰지 않는다.
+- `coreTech`: 상세 페이지 맨 위에 보일 핵심 기술 **최대 6개**(보통 5개)(보일 순서대로). 이름은 `techStack`과 똑같이 쓰고, 내가 맡은 부분을 가장 잘 설명하는 기술을 고른다. 보조 라이브러리는 넣지 않는다. 기술이 6개 이하면 `[]`. 후보를 뽑아 **나에게 확인받는다**. 이미 정해진 값은 빠진 기술이 있을 때만 바꾼다.
 - AI 코딩 도구(Claude Code, Copilot, Cursor 등)는 `techStack`이 아니라 `aiTools`에 둔다.
 - **수상이 생겼으면** `outcomes` 첫 줄에 같은 수상을 적고(예: "2026 ○○ 해커톤(주최) 대상 수상"), 카드에 보이게 `highlights` 첫 줄에도 넣는다.
   - 상 이름·등급·주최·날짜는 출력 ③에 따로 적는다. 포트폴리오의 수상 항목은 포트폴리오 저장소에서 만든다.

@@ -189,6 +189,7 @@
       "en": "Pose and person detection filters for training photos"
     }
   },
+  "coreTech": ["Flutter", "Dart", "Google ML Kit", "ONNX Runtime", "Python"],
   "aiTools": ["Claude Code"],
   "deployment": {
     "status": "released",
