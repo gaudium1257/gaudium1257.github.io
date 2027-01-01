@@ -153,6 +153,12 @@ export default async function LocaleLayout({
         <p role="status" aria-live="polite" className="sr-only" data-status />
         <ScrollSpy />
         <MotionEffects />
+        {/* visitor counts for the owner's Gaudium Hub: no cookies, no IP stored */}
+        <script
+          async
+          src="https://gaudium-hub-collector.twehokim.workers.dev/t.js"
+          data-site="portfolio"
+        />
       </body>
     </html>
   );
